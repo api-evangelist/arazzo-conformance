@@ -16,6 +16,11 @@ OAI_OVERRIDES = {
     'oai-1.1.0-pass-async-depends-on': 'Uses $message.payload.userId; the ABNF allows only payload#/<json-pointer> after payload.',
     'oai-1.1.0-pass-async-depends-on-cross-workflow': 'Uses $message.payload.<name>; the ABNF allows only payload#/<json-pointer> after payload.',
     'oai-1.1.0-pass-openapi-and-asyncapi': 'Uses $message.payload.orderId; the ABNF allows only payload#/<json-pointer> after payload.',
+    'oai-1.1.0-pass-openapi-success-criteria': 'operationId names the source description userAPI; the document declares UserAPI.',
+    'oai-1.1.0-pass-workflow-success-criteria': 'operationId names the source description userAPI; the document declares UserAPI.',
+    'oai-1.1.0-pass-payload-replacement-using-selector': 'Reads $steps.previous.outputs; no step in the document is called previous.',
+    'oai-1.1.0-pass-asyncapi-success-criteria': 'A jsonpath criterion with condition "$.status == \'accepted\'" is not a JSONPath query; a comparison needs a filter selector.',
+    'oai-1.1.0-pass-async-with-channel-path': 'channelPath is the plain string createUser; the spec requires a source description reference combined with a JSON Pointer.',
 }
 # The 1.1.0 spec types a Reusable Object value as a string; OAI's own tests pass every other JSON type. Shown, not scored.
 VALUE_CONTESTED = 'Contested, not scored: the 1.1.0 spec types a Reusable Object value as string, while OAI\'s 1.1.0 tests pass non-string values.'
