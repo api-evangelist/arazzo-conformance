@@ -21,6 +21,7 @@ OAI_OVERRIDES = {
     'oai-1.1.0-pass-payload-replacement-using-selector': 'Reads $steps.previous.outputs; no step in the document is called previous.',
     'oai-1.1.0-pass-asyncapi-success-criteria': 'A jsonpath criterion with condition "$.status == \'accepted\'" is not a JSONPath query; a comparison needs a filter selector.',
     'oai-1.1.0-pass-async-with-channel-path': 'channelPath is the plain string createUser; the spec requires a source description reference combined with a JSON Pointer.',
+    'oai-1.1.0-pass-openapi-operation-path': 'operationPath is $sourceDescriptions.userAPI#/paths/~1users/get, which is not Runtime Expression syntax: the ABNF needs a field after the source name, as in {$sourceDescriptions.userAPI.url}#/paths/~1users/get.',
 }
 # The 1.1.0 spec types a Reusable Object value as a string; OAI's own tests pass every other JSON type. Shown, not scored.
 VALUE_CONTESTED = 'Contested, not scored: the 1.1.0 spec types a Reusable Object value as string, while OAI\'s 1.1.0 tests pass non-string values.'
