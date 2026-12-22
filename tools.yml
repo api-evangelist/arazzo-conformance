@@ -34,9 +34,8 @@ tools:
     role: validates
     version_cmd: "node -p \"require('{node}/node_modules/@jentic/arazzo-validator/package.json').version\""
     cmd: "{nb}/arazzo-validator {f}"
-    notes: "Measured with @speclynx/apidom-ls pinned to 2.11.7. A plain npm install of alpha.33 resolves apidom-ls ^2.11.6 to 2.13.0, and then every schema and semantic check is silent: it only rejects documents it does not recognize as Arazzo (Node 20, 22 and 24 alike)."
   - id: speakeasy-openapi
-    claims: [1.0.0, 1.0.1]
+    claims: [1.0.0, 1.0.1, 1.1.0]
     name: Speakeasy openapi CLI (arazzo validate)
     repo: https://github.com/speakeasy-api/openapi
     role: validates
@@ -58,7 +57,7 @@ tools:
     role: validates
     version_cmd: "{ub}/usearazzo --version"
     cmd: "{ub}/usearazzo validate --json-schema-validation {f}"
-    notes: "Run with --json-schema-validation, which is off by default. Installed on its own: it needs a newer @speclynx/apidom-ls than the 2.11.7 the Jentic validator is pinned to, and under that pin it reports no problems at all."
+    notes: "Run with --json-schema-validation, which is off by default."
   - id: libopenapi
     claims: [1.0.0, 1.0.1]
     name: libopenapi arazzo.Validate
@@ -95,4 +94,4 @@ runners:
     repo: https://github.com/pb33f/libopenapi
     version_cmd: "go version -m {go}/libopenapi-arazzo | grep pb33f/libopenapi"
     cmd: "{go}/libopenapi-arazzo run {f} {workflow} '{inputs}'"
-    notes: "The library leaves HTTP to the caller, so scripts/libopenapi-arazzo carries a minimal executor. ExecutionRequest passes parameters by name only, without their `in`, so that executor places each one where the source OpenAPI operation declares it; a parameter the operation does not declare cannot be placed."
+    notes: "The library leaves HTTP to the caller, so scripts/libopenapi-arazzo carries a minimal executor."
