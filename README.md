@@ -60,7 +60,7 @@ To add a tool, add an entry to `tools.yml` and re-run.
 ## Running
 
 ```sh
-T=$PWD/.tools
+T=$PWD/.tools   # Node 22.15+ or 24+: an older Node makes npm install old releases of some tools, or none
 mkdir -p $T/node && (cd $T/node && npm init -y && npm i @stoplight/spectral-cli @redocly/cli @jentic/arazzo-validator ajv ajv-formats js-yaml)
 python3 -m venv $T/py && $T/py/bin/pip install arazzo-runner pyyaml
 mkdir -p $T/node-usearazzo && (cd $T/node-usearazzo && npm init -y && npm i @usearazzo/cli @usearazzo/runner)

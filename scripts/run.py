@@ -89,7 +89,7 @@ def main():
                 verdict = 'unsupported' if c.get('declared') in RELEASED else 'invalid'
             else: verdict = 'valid' if code == 0 else 'invalid'
             rows.append({'tool': t['id'], 'case': c['id'], 'suite': c['suite'], 'version': c['version'], 'level': c['level'], 'expect': c['expect'],
-                         'verdict': verdict, 'pass': None if c['expect'] == 'contested' else verdict == c['expect'], 'exit': code, 'tail': out.replace(SUITE, '.')[-600:]})
+                         'verdict': verdict, 'pass': None if c['expect'] == 'contested' else verdict == c['expect'], 'exit': code, 'tail': out.replace(SUITE, '.').replace(os.path.expanduser('~'), '~')[-600:]})
             print(f"{t['id']:18s} {c['id'][:60]:60s} expect={c['expect']:7s} got={verdict:7s} {'ok' if verdict == c['expect'] else 'MISS'}")
     # --only re-runs some tools: keep every other tool's rows from the existing run for this date.
     prev = f'{SUITE}/results/{date}.json'
