@@ -61,9 +61,9 @@ To add a tool, add an entry to `tools.yml` and re-run.
 
 ```sh
 T=$PWD/.tools
-mkdir -p $T/node && (cd $T/node && npm init -y && npm pkg set overrides.@speclynx/apidom-ls=2.11.7 && npm i @stoplight/spectral-cli @redocly/cli @jentic/arazzo-validator ajv ajv-formats js-yaml)
+mkdir -p $T/node && (cd $T/node && npm init -y && npm i @stoplight/spectral-cli @redocly/cli @jentic/arazzo-validator ajv ajv-formats js-yaml)
 python3 -m venv $T/py && $T/py/bin/pip install arazzo-runner pyyaml
-mkdir -p $T/node-usearazzo && (cd $T/node-usearazzo && npm init -y && npm i @usearazzo/cli @usearazzo/runner)   # apart: it needs a newer apidom-ls
+mkdir -p $T/node-usearazzo && (cd $T/node-usearazzo && npm init -y && npm i @usearazzo/cli @usearazzo/runner)
 GOBIN=$T/go go install github.com/speakeasy-api/openapi/cmd/openapi@latest
 (cd scripts/libopenapi-arazzo && GOBIN=$T/go go install .)   # a CLI around libopenapi's arazzo package
 $T/py/bin/python scripts/build-ae-cases.py      # only after editing the cases

@@ -4,8 +4,8 @@
 //	libopenapi-arazzo run <file> <workflowId> <inputs-json>  exit 1 when the workflow fails
 //
 // The library leaves HTTP to the caller (arazzo.Executor), so `run` carries a minimal executor. It is the harness's,
-// not libopenapi's: it places each parameter where the source OpenAPI operation declares it (ExecutionRequest carries
-// parameters by name only), sends JSON bodies, and decodes JSON responses.
+// not libopenapi's: it places each parameter at the location the workflow gives it (ExecutionRequest.ResolvedParameters),
+// sends JSON bodies, and decodes JSON responses.
 package main
 
 import (
@@ -110,32 +110,27 @@ func (executor) Execute(ctx context.Context, req *arazzo.ExecutionRequest) (*ara
 	}
 	d := req.Source.OpenAPIDocument
 	var method, path string
-	var op *v3.Operation
-	for p := d.Paths.PathItems.First(); p != nil && op == nil; p = p.Next() {
+	for p := d.Paths.PathItems.First(); p != nil && method == ""; p = p.Next() {
 		for o := p.Value().GetOperations().First(); o != nil; o = o.Next() {
 			if o.Value().OperationId == req.OperationID {
-				method, path, op = strings.ToUpper(o.Key()), p.Key(), o.Value()
+				method, path = strings.ToUpper(o.Key()), p.Key()
 				break
 			}
 		}
 	}
-	if op == nil {
+	if method == "" {
 		return nil, fmt.Errorf("operation %q not found", req.OperationID)
 	}
-	in := map[string]string{}
-	for _, p := range op.Parameters {
-		in[p.Name] = p.In
-	}
 	q, h := url.Values{}, http.Header{}
-	for name, v := range req.Parameters {
-		s := fmt.Sprint(v)
-		switch in[name] {
+	for _, p := range req.ResolvedParameters {
+		s := fmt.Sprint(p.Value)
+		switch p.In {
 		case "path":
-			path = strings.ReplaceAll(path, "{"+name+"}", url.PathEscape(s))
+			path = strings.ReplaceAll(path, "{"+p.Name+"}", url.PathEscape(s))
 		case "query":
-			q.Set(name, s)
+			q.Set(p.Name, s)
 		case "header":
-			h.Set(name, s)
+			h.Set(p.Name, s)
 		}
 	}
 	u := strings.TrimRight(d.Servers[0].URL, "/") + path
