@@ -34,6 +34,7 @@ tools:
     role: validates
     version_cmd: "node -p \"require('{node}/node_modules/@jentic/arazzo-validator/package.json').version\""
     cmd: "{nb}/arazzo-validator {f}"
+    unsupported: '9020103'   # its version diagnostic: 1.1.0 is not supported, validated against 1.0.1 rules
   - id: speakeasy-openapi
     claims: [1.0.0, 1.0.1, 1.1.0]
     name: Speakeasy openapi CLI (arazzo validate)
