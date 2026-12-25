@@ -10,7 +10,6 @@ RELEASED = {'1.0.0', '1.0.1', '1.1.0'}
 OAI_OVERRIDES = {
     'oai-1.0.1-pass-bnpl-example': 'Uses $response.body.redirectAuthToken and $response.headers.Location; the runtime expression ABNF allows only $response.body#/<json-pointer> and $response.header.<name>.',
     'oai-1.0.1-pass-oauth-example': 'A jsonpath criterion with condition "$.access_token != null" is not a JSONPath query; a comparison needs a filter selector.',
-    'oai-1.0.1-pass-pet-coupons-example': 'Sets a Reusable Object value to the integer 1 and 10; the 1.0.1 spec types value as a string.',
     'oai-1.1.0-pass-bnpl-example': 'Uses $response.body.redirectAuthToken and $response.headers.Location; the runtime expression ABNF allows only $response.body#/<json-pointer> and $response.header.<name>.',
     'oai-1.1.0-pass-oauth-example': 'A jsonpath criterion with condition "$.access_token != null" is not a JSONPath query; a comparison needs a filter selector.',
     'oai-1.1.0-pass-async-depends-on': 'Uses $message.payload.userId; the ABNF allows only payload#/<json-pointer> after payload.',
@@ -23,7 +22,9 @@ OAI_OVERRIDES = {
     'oai-1.1.0-pass-async-with-channel-path': 'channelPath is the plain string createUser; the spec requires a source description reference combined with a JSON Pointer.',
     'oai-1.1.0-pass-openapi-operation-path': 'operationPath is $sourceDescriptions.userAPI#/paths/~1users/get, which is not Runtime Expression syntax: the ABNF needs a field after the source name, as in {$sourceDescriptions.userAPI.url}#/paths/~1users/get.',
 }
-# The 1.1.0 spec types a Reusable Object value as a string; OAI's own tests pass every other JSON type. Shown, not scored.
+# Both specs type a Reusable Object value as a string. That is a known mistake in the text: their own example sets the number 1,
+# OAI's schemas accept any JSON type, and OAI/Arazzo-Specification#616 corrects it to Any on v1.1-dev. Shown, not scored.
+VALUE_CONTESTED_1_0 = 'Contested, not scored: the 1.0.1 spec types a Reusable Object value as string, while its own example sets the number 1 and OAI\'s schema accepts it.'
 VALUE_CONTESTED = 'Contested, not scored: the 1.1.0 spec types a Reusable Object value as string, while OAI\'s 1.1.0 tests pass non-string values.'
 SUITE = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 
@@ -45,6 +46,8 @@ def load_cases():
     for c in cases:
         if c['id'] in OAI_OVERRIDES:
             c.update(expect='invalid', level='semantic', note=OAI_OVERRIDES[c['id']])
+        elif c['id'] == 'oai-1.0.1-pass-pet-coupons-example':
+            c.update(expect='contested', note=VALUE_CONTESTED_1_0)
         elif re.match(r'oai-1\.1\.0-pass-(reusable-parameter-(array|boolean|integer|null|number|object)-value|pet-coupons-example|openapi-parameter-reusable-reference|workflow-parameter-reusable-reference)$', c['id']):
             c.update(expect='contested', note=VALUE_CONTESTED)
         try: c['declared'] = str((yaml.safe_load(open(c['path'])) or {}).get('arazzo'))
