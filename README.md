@@ -28,9 +28,10 @@ The 1.1.0 cases exercise `$self`, step `timeout` and `dependsOn`, AsyncAPI send/
 `cases/ae/sources/orders.asyncapi.yaml`; the OAI's 1.1.0 tests already cover those fields' schema rules.
 
 OAI's `characterization-*` cases pass the schema on purpose while breaking a rule stated in prose, so a
-validator is expected to call them invalid. The three 1.0.1 example documents OAI files under `pass/` break
-prose rules too (runtime expression syntax, a non-JSONPath condition, a non-string `value`), so `run.py`
-expects them invalid and says why.
+validator is expected to call them invalid. Two of the 1.0.1 example documents OAI files under `pass/` break
+prose rules too (runtime expression syntax, a non-JSONPath condition), so `run.py` expects them invalid and says
+why. A non-string Reusable Object `value` is `contested` in both versions, shown but not scored: the spec's `string`
+type is a known mistake, corrected to `Any` in OAI/Arazzo-Specification#616 but not in a published version yet.
 
 ## Execution
 
